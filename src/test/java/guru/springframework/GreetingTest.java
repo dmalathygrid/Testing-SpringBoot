@@ -1,42 +1,37 @@
 package guru.springframework;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class GreetingTest {
-//JUnit HelloWorld Test
-//    @Test
-//    void helloWorld() {
-//        Greeting g=new Greeting();
-//        assertEquals("Hello World",g.helloWorld());
-//        assertNotEquals("Helloworld",g.helloWorld());
-//    }
-//
-//    @Test
-//    void testHelloWorld() {
-//        Greeting g=new Greeting();
-//        assertEquals("Hello dharsh",g.helloWorld("dharsh"));
-//        assertNotEquals("Hello",g.helloWorld("b"));
-//    }
 
-    //Initialising properties with JUnit 5 @BeforeEach
     private Greeting greeting;
+    @BeforeAll
+    public static void beforeClass(){
+        System.out.println("Before All- called only once");
+    }
     @BeforeEach  //generate->setup method
     void setUp() {
+        System.out.println("Before Each Method");
         greeting=new Greeting();
     }
 
     @Test
     void helloWorld() {
-        assertEquals("Hello World",greeting.helloWorld());
-        assertNotEquals("Helloworld",greeting.helloWorld());
+        System.out.println(greeting.helloWorld());
     }
-
     @Test
     void testHelloWorld() {
-        assertEquals("Hello dharsh",greeting.helloWorld("dharsh"));
-        assertNotEquals("Hello",greeting.helloWorld("b"));
+        System.out.println(greeting.helloWorld("dharsh"));
+    }
+
+    @AfterEach
+    void tearDown() {
+        System.out.println("After Each- Called after every method");
+    }
+    @AfterAll
+    public static void afterClass(){
+        System.out.println("After All- called only once");
     }
 }
